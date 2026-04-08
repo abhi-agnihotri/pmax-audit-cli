@@ -1,0 +1,62 @@
+{
+  "account_id": "123-456-7890",
+  "account_name": "Acme Running Co.",
+  "audit_date": "2026-04-07",
+  "tool_version": "0.1.0",
+  "campaigns_audited": 2,
+  "overall_score": 68,
+  "overall_band": "Needs Work",
+  "dimension_scores": [
+    {"dimension": "Asset Group Completeness", "score": 65, "band": "Needs Work", "finding_count": 7},
+    {"dimension": "Creative Quality", "score": 75, "band": "Good", "finding_count": 5},
+    {"dimension": "Audience Signals", "score": 60, "band": "Needs Work", "finding_count": 8},
+    {"dimension": "Budget & Bidding", "score": 70, "band": "Needs Work", "finding_count": 6},
+    {"dimension": "Search Cannibalization", "score": 88, "band": "Good", "finding_count": 2}
+  ],
+  "findings": [
+    {
+      "rule_id": "CHECK_AG_001",
+      "severity": "ERROR",
+      "dimension": "Asset Group Completeness",
+      "message": "Asset group 'Clearance Items' has 2 Headlines (minimum required: 3)",
+      "campaign_name": "Acme | PMax | Test Campaign",
+      "asset_group_name": "Clearance Items",
+      "recommendation": "Add at least 1 more headlines to meet the minimum requirement."
+    },
+    {
+      "rule_id": "CHECK_BB_005",
+      "severity": "ERROR",
+      "dimension": "Budget & Bidding",
+      "message": "Campaign 'Acme | PMax | Test Campaign' has 0 conversions in the lookback period",
+      "campaign_name": "Acme | PMax | Test Campaign",
+      "asset_group_name": null,
+      "recommendation": "The smart bidding strategy has no conversion signal to optimize against. Check your conversion tracking setup and landing page experience."
+    },
+    {
+      "rule_id": "CHECK_CQ_002",
+      "severity": "WARNING",
+      "dimension": "Creative Quality",
+      "message": "Asset group 'Sale \u2014 All Categories' has no video assets",
+      "campaign_name": "Acme | PMax | All Products",
+      "asset_group_name": "Sale \u2014 All Categories",
+      "recommendation": "Add at least one YouTube video. Google gives preference to asset groups with video."
+    },
+    {
+      "rule_id": "CHECK_AS_001",
+      "severity": "ERROR",
+      "dimension": "Audience Signals",
+      "message": "Asset group 'Clearance Items' has no audience signals set",
+      "campaign_name": "Acme | PMax | Test Campaign",
+      "asset_group_name": "Clearance Items",
+      "recommendation": "Add audience signals to guide Google's automation."
+    }
+  ],
+  "summary_stats": {
+    "total_campaigns": 2,
+    "total_asset_groups": 4,
+    "total_findings": 28,
+    "errors": 8,
+    "warnings": 14,
+    "infos": 6
+  }
+}

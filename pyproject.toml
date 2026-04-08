@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pmax-audit-cli"
+version = "0.1.0"
+description = "A CLI audit tool for Google Performance Max campaigns."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Jupyter Analytica" },
+]
+keywords = ["google-ads", "performance-max", "pmax", "audit", "ppc", "marketing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Other Audience",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = [
+    "typer>=0.9.0,<1.0.0",
+    "rich>=13.0.0,<14.0.0",
+    "pyyaml>=6.0,<7.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+    "google-ads>=25.0.0,<27.0.0",
+    "pydantic>=2.0.0,<3.0.0",
+    "jinja2>=3.1.0,<4.0.0",
+    "pandas>=2.0.0,<3.0.0",
+    "validators>=0.22.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0,<9.0.0",
+    "pytest-mock>=3.10.0,<4.0.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+pmax-audit = "pmax_audit.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/jupyter-analytica/pmax-audit-cli"
+Repository = "https://github.com/jupyter-analytica/pmax-audit-cli"
+Issues = "https://github.com/jupyter-analytica/pmax-audit-cli/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pmax_audit"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

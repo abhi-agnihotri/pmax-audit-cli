@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMax Audit Report — {{ report.account_name }}</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; }
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; }
+  .score-hero { background: #fff; border-radius: 12px; padding: 2rem; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+  .score-number { font-size: 4rem; font-weight: 700; }
+  .score-band { font-size: 1.25rem; font-weight: 600; margin-top: 0.25rem; }
+  .dimensions { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .dim-card { background: #fff; border-radius: 8px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); text-align: center; }
+  .dim-card .dim-score { font-size: 2rem; font-weight: 700; }
+  .dim-card .dim-name { font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
+  .dim-card .dim-band { font-size: 0.85rem; font-weight: 600; margin-top: 0.25rem; }
+  .dim-card .dim-issues { font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 1.5rem; }
+  th { background: #f1f5f9; text-align: left; padding: 0.75rem 1rem; font-size: 0.8rem; text-transform: uppercase; color: #475569; letter-spacing: 0.05em; }
+  td { padding: 0.6rem 1rem; border-top: 1px solid #f1f5f9; font-size: 0.9rem; vertical-align: top; }
+  tr:hover { background: #f8fafc; }
+  .sev { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #fff; }
+  .sev-ERROR { background: {{ severity_colors.ERROR }}; }
+  .sev-WARNING { background: {{ severity_colors.WARNING }}; color: #1e293b; }
+  .sev-INFO { background: {{ severity_colors.INFO }}; }
+  .campaign-group { margin-bottom: 0.5rem; }
+  .campaign-group summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0; font-size: 1rem; }
+  .recommendation { color: #64748b; font-size: 0.85rem; margin-top: 0.25rem; }
+  .footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; color: #94a3b8; font-size: 0.8rem; text-align: center; }
+  .stats-bar { display: flex; gap: 2rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-value { font-size: 1.5rem; font-weight: 700; }
+  .stat-label { font-size: 0.75rem; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>PMax Audit Report</h1>
+  <div class="meta">
+    {{ report.account_name }} ({{ report.account_id }}) &middot;
+    {{ report.audit_date }} &middot;
+    {{ report.campaigns_audited }} campaign(s) audited
+  </div>
+
+  <div class="score-hero">
+    <div class="score-number" style="color: {{ band_colors[report.overall_band] }}">{{ report.overall_score }}</div>
+    <div class="score-band" style="color: {{ band_colors[report.overall_band] }}">{{ report.overall_band }}</div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-value">{{ report.summary_stats.total_findings }}</div>
+      <div class="stat-label">Total Findings</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" style="color: {{ severity_colors.ERROR }}">{{ report.summary_stats.errors }}</div>
+      <div class="stat-label">Errors</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" style="color: {{ severity_colors.WARNING }}">{{ report.summary_stats.warnings }}</div>
+      <div class="stat-label">Warnings</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" style="color: {{ severity_colors.INFO }}">{{ report.summary_stats.infos }}</div>
+      <div class="stat-label">Info</div>
+    </div>
+  </div>
+
+  <h2>Dimension Scores</h2>
+  <div class="dimensions">
+    {% for ds in report.dimension_scores %}
+    <div class="dim-card">
+      <div class="dim-score" style="color: {{ band_colors[ds.band] }}">{{ ds.score }}</div>
+      <div class="dim-band" style="color: {{ band_colors[ds.band] }}">{{ ds.band }}</div>
+      <div class="dim-name">{{ ds.dimension }}</div>
+      <div class="dim-issues">{{ ds.finding_count }} issue(s)</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2>Findings</h2>
+  {% set ns = namespace(campaigns=[]) %}
+  {% for f in report.findings %}
+    {% if f.campaign_name not in ns.campaigns %}
+      {% set ns.campaigns = ns.campaigns + [f.campaign_name] %}
+    {% endif %}
+  {% endfor %}
+
+  {% for campaign_name in ns.campaigns %}
+  <details class="campaign-group" open>
+    <summary>{{ campaign_name }}</summary>
+    <table>
+      <thead>
+        <tr>
+          <th>Check</th>
+          <th>Severity</th>
+          <th>Asset Group</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in report.findings if f.campaign_name == campaign_name %}
+        <tr>
+          <td>{{ f.rule_id }}</td>
+          <td><span class="sev sev-{{ f.severity }}">{{ f.severity }}</span></td>
+          <td>{{ f.asset_group_name or "-" }}</td>
+          <td>
+            {{ f.message }}
+            {% if f.recommendation %}
+            <div class="recommendation">{{ f.recommendation }}</div>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endfor %}
+
+  <div class="footer">
+    Generated by pmax-audit-cli v{{ report.tool_version }} &middot; {{ report.audit_date }}
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Google Ads API configuration
+# Copy this file to ~/google-ads.yaml and fill in your credentials.
+# See docs/authentication.md for setup instructions.
+
+developer_token: INSERT_DEVELOPER_TOKEN_HERE
+client_id: INSERT_CLIENT_ID_HERE
+client_secret: INSERT_CLIENT_SECRET_HERE
+refresh_token: INSERT_REFRESH_TOKEN_HERE
+
+# Optional: Required if using a Manager (MCC) account to access client accounts
+# login_customer_id: INSERT_MCC_ACCOUNT_ID_HERE
+
+use_proto_plus: true
